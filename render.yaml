@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: wildfox-chatbot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run cleanbot.py --server.port 10000 --server.address 0.0.0.0
+    envVars:
+      - key: OPENAI_KEY
+        sync: false
